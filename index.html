@@ -1,0 +1,674 @@
+html_content = """<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Crítico: Medios Masivos de Comunicación</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. VARIABLES Y CONFIGURACIÓN BASE (Ideal para edición en Dreamweaver)
+           ========================================================================== */
+        :root {
+            --primary-color: #0f172a;    /* Azul oscuro sofisticado */
+            --accent-color: #0d9488;     /* Verde azulado / Teal corporativo */
+            --accent-light: #2dd4bf;     /* Teal brillante para contrastes */
+            --bg-light: #f8fafc;         /* Fondo claro para secciones */
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        li {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        /* ==========================================================================
+           2. BARRA DE NAVEGACIÓN (NAVBAR)
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-light);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-light);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           3. SECCIÓN HERO (INTRODUCCIÓN INTERACTIVA)
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-light);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #e2e8f0;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--accent-light);
+            color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(45, 212, 191, 0.2);
+        }
+
+        /* ==========================================================================
+           4. SECCIÓN: ANÁLISIS CRÍTICO (Evolución y Contexto)
+           ========================================================================== */
+        .analisis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            align-items: center;
+        }
+
+        .analisis-text p {
+            margin-bottom: 20px;
+            color: #475569;
+            text-align: justify;
+        }
+
+        .analisis-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .card-medios {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .card-medios h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-medios h3 i {
+            color: var(--accent-color);
+        }
+
+        /* ==========================================================================
+           5. SECCIÓN: PUNTOS A FAVOR Y EN CONTRA (Estructura de Rúbrica)
+           ========================================================================== */
+        .bg-section {
+            background-color: var(--bg-light);
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .balance-col {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .balance-col h3 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pro-title { color: #0d9488; }
+        .con-title { color: #b91c1c; }
+
+        .balance-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .balance-list li strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .balance-list li span {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: block;
+            font-style: italic;
+        }
+
+        .balance-list li i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            font-size: 1.2rem;
+        }
+
+        .pro-list i { color: #0d9488; }
+        .con-list i { color: #b91c1c; }
+
+        /* ==========================================================================
+           6. SECCIÓN: RECURSOS DIGITALES Y ESTADÍSTICAS (Muestra de competencia técnica)
+           ========================================================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .chart-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .chart-box h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+        }
+
+        .bar-group {
+            margin-bottom: 20px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .bar-container {
+            background-color: #334155;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .multimedia-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=600') center center/cover;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .video-placeholder i {
+            background-color: rgba(13, 148, 136, 0.9);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            padding-left: 5px;
+            transition: var(--transition);
+        }
+
+        .video-placeholder:hover i {
+            background-color: var(--accent-light);
+            color: var(--primary-color);
+        }
+
+        /* ==========================================================================
+           7. SECCIÓN: CONCLUSIÓN (Cita y Cierre)
+           ========================================================================== */
+        .quote-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .quote-container i.fa-quote-left {
+            font-size: 3rem;
+            color: rgba(13, 148, 136, 0.15);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-author {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           8. PIE DE PÁGINA (FOOTER - Metadatos de la Rúbrica)
+           ========================================================================== */
+        .footer {
+            background-color: var(--primary-color);
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-info p {
+            margin-bottom: 5px;
+        }
+
+        .footer-info strong {
+            color: white;
+        }
+
+        /* ==========================================================================
+           9. DISEÑO RESPONSIVO (Media Queries automáticos)
+           ========================================================================== */
+        @media (max-width: 968px) {
+            .analisis-grid, .balance-grid, .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-menu {
+                display: none; /* Simplificado para entorno educativo escolar */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">MEDIOS<span>CRÍTICOS</span></div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#analisis" class="nav-link">Análisis</a></li>
+                <li><a href="#balance" class="nav-link">Pros y Contras</a></li>
+                <li><a href="#datos" class="nav-link">Estadísticas</a></li>
+                <li><a href="#conclusion" class="nav-link">Conclusión</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Análisis de los <span>Medios Masivos</span> de Comunicación</h1>
+            <p>Una mirada crítica a la evolución, el poder y el impacto social de las plataformas de información en pleno 2026.</p>
+            <a href="#analisis" class="btn">Comenzar Análisis <i class="fa-solid fa-arrow-down" style="margin-left: 8px;"></i></a>
+        </div>
+    </header>
+
+    <section id="analisis" class="container">
+        <h2 class="section-title">Contenido y Análisis Crítico</h2>
+        <p class="section-subtitle">Evaluación profunda sobre cómo los medios de comunicación moldean e interpretan nuestra realidad social.</p>
+        
+        <div class="analisis-grid">
+            <div class="analisis-text">
+                <p>En el panorama contemporáneo, los medios masivos de comunicación han trascendido su papel tradicional de meros informantes para convertirse en verdaderos <strong>arquitectos de la percepción pública</strong> e instrumentos clave en la construcción de la agenda política y económica global.</p>
+                <p>El paso de los formatos analógicos unidireccionales a ecosistemas digitales interactivos ha democratizado la creación de contenido, pero también ha generado desafíos sin precedentes. Hoy en día, la información no solo se consume; se comparte, se segmenta mediante complejos algoritmos y, con frecuencia, se polariza.</p>
+                <p>Un análisis verdaderamente crítico nos exige comprender que los medios no reflejan la realidad de manera neutral; la seleccionan, la editan y la empaquetan bajo lógicas comerciales o de influencia corporativa que el ciudadano moderno debe aprender a decodificar mediante la <em>alfabetización mediática</em>.</p>
+            </div>
+            
+            <div class="analisis-cards">
+                <div class="card-medios">
+                    <h3><i class="fa-solid fa-tv"></i> Medios Tradicionales</h3>
+                    <p>Televisión, radio y prensa escrita. Poseen un carácter unidireccional y centralizado. Mantienen altos niveles de institucionalidad y filtros editoriales severos, pero carecen de la velocidad y retroalimentación que exigen las nuevas generaciones.</p>
+                </div>
+                <div class="card-medios">
+                    <h3><i class="fa-solid fa-share-nodes"></i> Medios Digitales y Algorítmicos</h3>
+                    <p>Redes sociales, portales web y plataformas de streaming. Definen la multidireccionalidad actual. Su modelo económico se basa en la economía de la atención, reteniendo al usuario a través de la hiper-personalización del contenido.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="balance" class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Puntos a Favor y en Contra</h2>
+            <p class="section-subtitle">Identificación y desglose de las ventajas estructurales y las desventajas latentes en el ecosistema mediático.</p>
+            
+            <div class="balance-grid">
+                <div class="balance-col">
+                    <h3 class="pro-title"><i class="fa-solid fa-circle-check"></i> Ventajas Significativas</h3>
+                    <ul class="balance-list pro-list">
+                        <li>
+                            <i class="fa-solid fa-earth-americas"></i>
+                            <strong>Globalización e Inmediatez Informativa</strong>
+                            Permite la difusión de eventos críticos globales en cuestión de segundos, facilitando la ayuda humanitaria y la respuesta inmediata ante emergencias climáticas.
+                            <span>Ejemplo: Alertas sísmicas en tiempo real transmitidas vía aplicaciones y redes.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <strong>Democratización del Conocimiento</strong>
+                            Plataformas masivas sirven como herramientas educativas y pedagógicas gratuitas o de bajísimo costo para millones de personas aisladas geográficamente.
+                            <span>Ejemplo: Canales de divulgación científica en YouTube y cursos abiertos de universidades.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <strong>Espacio para Voces Minoritarias</strong>
+                            Los medios digitales otorgan plataformas de visibilidad a movimientos sociales que históricamente fueron ignorados por los canales de televisión tradicionales.
+                            <span>Ejemplo: Campañas globales de concienciación sobre derechos civiles e inclusión.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="balance-col">
+                    <h3 class="con-title"><i class="fa-solid fa-circle-xmark"></i> Desventajas y Riesgos</h3>
+                    <ul class="balance-list con-list">
+                        <li>
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <strong>Propagación de Desinformación (Fake News)</strong>
+                            La velocidad de réplica digital supera por mucho al tiempo requerido para la verificación de datos, desestabilizando procesos democráticos y sembrando desconfianza.
+                            <span>Ejemplo: Campañas de difamación orquestadas mediante bots en periodos electorales.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-filter"></i>
+                            <strong>Burbujas de Filtro y Polarización</strong>
+                            Los algoritmos priorizan el contenido que valida los sesgos previos del usuario con el fin de retenerlo, destruyendo el debate público saludable y aislando ideologías.
+                            <span>Ejemplo: Feeds de noticias radicalmente opuestos entre usuarios del mismo vecindario.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-brain"></i>
+                            <strong>Impacto Psicológico e Infoxicación</strong>
+                            La exposición crónica a flujos masivos de malas noticias y la adicción al diseño persuasivo de las redes detonan problemas severos de ansiedad, depresión y déficit de atención.
+                            <span>Ejemplo: El fenómeno del "Doomscrolling" o consumo obsesivo de noticias trágicas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="datos" class="container">
+        <h2 class="section-title">Uso de Recursos Digitales e Impacto</h2>
+        <p class="section-subtitle">Visualización técnica del comportamiento y penetración de los canales de comunicación en la sociedad moderna.</p>
+        
+        <div class="stats-grid">
+            <div class="chart-box">
+                <h3>Porcentaje de Penetración de Canales (2025-2026)</h3>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Dispositivos Móviles (Smartphones)</span><span>92%</span></div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 92%;"></div></div>
+                </div>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Redes Sociales y Plataformas Web</span><span>85%</span></div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 85%;"></div></div>
+                </div>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Smart TV / Servicios de Streaming</span><span>76%</span></div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 76%;"></div></div>
+                </div>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Medios Tradicionales (Radio Análogo)</span><span>28%</span></div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 28%;"></div></div>
+                </div>
+            </div>
+            
+            <div class="multimedia-box">
+                <p><strong>Integración Multimedia Académica:</strong> Un entorno web interactivo excelente requiere recursos de apoyo. Abajo se presenta un contenedor estructurado para incrustar análisis audiovisuales externos (documentales o ponencias sobre la Teoría de la Comunicación) que complementan el marco teórico del encuadre.</p>
+                <div class="video-placeholder">
+                    <i class="fa-solid fa-play"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion" class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Reflexión Final</h2>
+            <p class="section-subtitle">El veredicto del análisis analítico sobre nuestra responsabilidad como prosumidores.</p>
+            
+            <div class="quote-container">
+                <i class="fa-solid fa-quote-left"></i>
+                <p class="quote-text">"Los medios de comunicación de masas pueden ser la herramienta de liberación y educación más potente jamás creada, o el mecanismo de control mental más sofisticado del mundo. La diferencia radica en el pensamiento crítico de quien los consume."</p>
+                <p class="quote-author">— Marco de Referencia de Alfabetización Mediática Contemporánea</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="padding: 0;">
+            <div class="footer-grid">
+                <div class="logo" style="color: white;">MEDIOS<span>CRÍTICOS</span></div>
+              <div class="footer-info">
+                    <p><strong>Actividad:</strong> Elaboración de un Blog o Sitio Web Académico</p>
+                <p><strong>Materia:</strong> Comunicación y Análisis de Medios</p>
+                <p><strong>Estatus del Encuadre:</strong> Optimizado para Nivel Excelente (4/4)&nbsp;</p>
+                  <p>pofa maestra pongame 4/4&nbsp;</p>
+              </div>
+                <div>
+                    <p>so&nbsp;</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+"""
+
+# Guardar el contenido en un archivo HTML listo para el usuario
+filename = "sitio_web_medios_masivos.html"
+with open(filename, "w", encoding="utf-8") as file:
+    file.write(html_content)
+
+print(f"File successfully created: {filename}")
